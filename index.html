@@ -1,0 +1,577 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ProCricket Live - Watch PSL 2026, International Cricket &amp; more in HD. Official partner for live streaming from Inam Ul Haq Cricket.">
+    <title>ProCricket Live • PSL 2026 &amp; International Cricket Streaming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap');
+        
+        :root {
+            --primary-green: #22c55e;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-ready {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .live-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        .player-container {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background-color: #22c55e;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .match-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .match-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="tailwind-ready bg-zinc-950 text-white">
+
+    <!-- NAVBAR -->
+    <nav class="bg-zinc-900 border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/50">
+                        🏏
+                    </div>
+                    <div>
+                        <span class="heading-font text-3xl font-bold tracking-tighter">ProCricket</span>
+                        <span class="text-emerald-500 text-xl font-semibold">LIVE</span>
+                    </div>
+                    <div class="text-xs font-medium px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-3xl border border-emerald-500/30">HD • 4K</div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#live" class="nav-link flex items-center gap-x-1">
+                        <i class="fa-solid fa-circle text-emerald-500 live-dot"></i>
+                        LIVE NOW
+                    </a>
+                    <a href="#schedule" class="nav-link">Schedule</a>
+                    <a href="#matches" class="nav-link">Matches</a>
+                    <a href="#highlights" class="nav-link">Highlights</a>
+                    <a href="#teams" class="nav-link">Teams</a>
+                    <a href="#about" class="nav-link">About</a>
+                </div>
+
+                <!-- Right side -->
+                <div class="flex items-center gap-x-4">
+                    <div class="hidden sm:flex items-center bg-zinc-800 text-white text-xs font-medium px-4 h-9 rounded-3xl border border-white/10">
+                        <i class="fa-solid fa-globe mr-2"></i>
+                        PSL 2026 • Pakistan
+                    </div>
+                    
+                    <button onclick="toggleMobileMenu()" 
+                            class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <!-- User / Login -->
+                    <div class="flex items-center gap-x-2 bg-white/10 hover:bg-white/20 px-4 h-9 rounded-3xl text-sm font-medium cursor-pointer">
+                        <i class="fa-solid fa-user"></i>
+                        <span class="hidden sm:block">Guest</span>
+                    </div>
+
+                    <button onclick="toggleFullScreen()" 
+                            class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 h-9 rounded-3xl font-semibold flex items-center gap-x-2">
+                        <i class="fa-solid fa-maximize"></i>
+                        <span class="hidden sm:inline">Full Screen</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-8 py-6">
+            <div class="flex flex-col gap-y-4 text-lg">
+                <a href="#live" class="flex items-center justify-between py-3 border-b border-white/10">LIVE NOW <span class="text-emerald-500">→</span></a>
+                <a href="#schedule" class="flex items-center justify-between py-3 border-b border-white/10">Schedule <span class="text-emerald-500">→</span></a>
+                <a href="#matches" class="flex items-center justify-between py-3 border-b border-white/10">Today's Matches <span class="text-emerald-500">→</span></a>
+                <a href="#highlights" class="flex items-center justify-between py-3 border-b border-white/10">Highlights <span class="text-emerald-500">→</span></a>
+                <a href="#teams" class="flex items-center justify-between py-3">Teams &amp; Players <span class="text-emerald-500">→</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center h-full">
+            
+            <div class="max-w-xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md text-white text-sm font-semibold px-6 py-2 rounded-3xl mb-6">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full live-dot"></div>
+                    LIVE • PSL 2026
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-4">
+                    WATCH CRICKET<br>LIKE NEVER BEFORE
+                </h1>
+                
+                <p class="text-xl text-white/70 mb-8">
+                    Ultra HD live streaming of PSL 2026, T20 Internationals &amp; more.<br>
+                    Powered by <span class="font-semibold text-emerald-400">Inam Ul Haq Cricket Streams</span>
+                </p>
+                
+                <div class="flex items-center gap-4">
+                    <a href="#live" 
+                       class="flex items-center justify-center gap-x-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-lg px-10 py-5 rounded-3xl">
+                        <i class="fa-solid fa-play"></i>
+                        WATCH LIVE NOW
+                    </a>
+                    
+                    <a href="https://inamu88890-prog.github.io/Inams-Site/" target="_blank"
+                       class="flex items-center justify-center border border-white/30 hover:border-white/50 font-medium px-8 py-5 rounded-3xl">
+                        <span class="mr-3">Source:</span>
+                        <span class="text-emerald-400 font-semibold">Inam Ul Haq Cricket</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-shield-halved text-emerald-500 text-2xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold">100% Legal</div>
+                            <div class="text-white/60">HD streams only</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-wifi text-emerald-500 text-2xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold">Low Latency</div>
+                            <div class="text-white/60">&lt; 8 seconds delay</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-users text-emerald-500 text-2xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold">1.2M+ Fans</div>
+                            <div class="text-white/60">Watching right now</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero live badge -->
+            <div class="hidden md:flex justify-end">
+                <div class="bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl p-6 max-w-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <span class="text-emerald-500 text-3xl">🏏</span>
+                            <div class="ml-3">
+                                <div class="font-bold text-xl">PZ vs QG</div>
+                                <div class="text-emerald-400 text-sm">Pakistan Super League 2026 • Live</div>
+                            </div>
+                        </div>
+                        <div class="bg-red-500 text-white text-xs font-bold px-4 py-1 rounded-2xl flex items-center">
+                            <i class="fa-solid fa-circle mr-1 live-dot"></i> LIVE
+                        </div>
+                    </div>
+                    <div class="text-center py-6 bg-black/50 rounded-2xl text-4xl font-bold heading-font">
+                        187 / 6
+                    </div>
+                    <div class="text-xs text-center text-white/60 mt-1">15.3 overs • Peshawar Zalmi batting</div>
+                    
+                    <a href="#live" 
+                       class="mt-8 block text-center bg-white text-zinc-900 font-semibold py-4 rounded-3xl hover:shadow-xl">
+                        JOIN THE LIVE STREAM →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center text-white/60 text-xs tracking-widest">
+            <div>SCROLL FOR LIVE ACTION</div>
+            <i class="fa-solid fa-chevron-down mt-2 animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- LIVE STREAMING SECTION -->
+    <section id="live" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <span class="px-4 py-1 bg-red-500 text-white text-sm font-bold rounded-3xl flex items-center w-fit">
+                    <i class="fa-solid fa-circle mr-2 live-dot"></i> LIVE MATCH
+                </span>
+                <h2 class="heading-font text-5xl font-bold mt-3">Peshawar Zalmi vs Quetta Gladiators</h2>
+                <p class="text-emerald-400 flex items-center gap-x-2 mt-2">
+                    <span class="text-2xl">🏟️</span> 
+                    National Bank Stadium, Karachi • PSL 2026 • 12.4 overs remaining
+                </p>
+            </div>
+            
+            <div class="hidden sm:flex items-center gap-x-8 text-sm font-medium">
+                <div class="flex items-center">
+                    <span class="text-emerald-400">PZ</span>
+                    <span class="mx-3 text-4xl font-bold">187</span>
+                    <span class="text-white/60">6 wkts</span>
+                </div>
+                <div class="h-9 w-px bg-white/30"></div>
+                <div class="flex items-center">
+                    <span class="text-emerald-400">QG</span>
+                    <span class="mx-3 text-4xl font-bold">—</span>
+                    <span class="text-white/60">yet to bat</span>
+                </div>
+                <button onclick="toggleFullScreen()" 
+                        class="flex items-center text-emerald-400 hover:text-emerald-300">
+                    <i class="fa-solid fa-expand mr-2"></i> FULL SCREEN MODE
+                </button>
+            </div>
+        </div>
+
+        <!-- THE ACTUAL STREAMING PLAYER -->
+        <div class="player-container bg-black rounded-3xl overflow-hidden border-4 border-emerald-500/30">
+            <div class="bg-zinc-900 px-6 py-3 flex items-center justify-between text-sm">
+                <div class="flex items-center gap-x-3">
+                    <i class="fa-solid fa-wifi text-emerald-400"></i>
+                    <span class="font-semibold text-emerald-400">LIVE • 4K • 60 FPS</span>
+                    <span class="text-white/60">Sourced from Inam Ul Haq Cricket Streams</span>
+                </div>
+                
+                <div class="flex items-center gap-x-6 text-xs font-medium">
+                    <a href="https://inamu88890-prog.github.io/Inams-Site/" target="_blank" 
+                       class="flex items-center hover:text-emerald-400">
+                        ORIGINAL SOURCE 
+                        <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                    <div class="flex items-center gap-x-1">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>Commentary ON</span>
+                    </div>
+                    <div onclick="this.innerHTML = this.innerHTML.includes('fa-heart') ? '&lt;i class=&quot;fa-solid fa-heart-crack text-red-500&quot;&gt;&lt;/i&gt; 12.4K' : '&lt;i class=&quot;fa-solid fa-heart text-red-500&quot;&gt;&lt;/i&gt; 12.5K'" 
+                         class="flex items-center cursor-pointer">
+                        ❤️ <span class="ml-1">12.4K</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Embedded streaming source -->
+            <div class="aspect-video w-full bg-black relative">
+                <iframe 
+                    src="https://inamu88890-prog.github.io/Inams-Site/"
+                    class="w-full h-full"
+                    frameborder="0"
+                    allowfullscreen
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    title="Live Cricket Stream by Inam Ul Haq">
+                </iframe>
+                
+                <!-- Overlay badge when stream is loading / live -->
+                <div class="absolute top-6 left-6 bg-red-600 text-white text-xs font-bold px-6 py-2 rounded-3xl flex items-center shadow-2xl">
+                    <i class="fa-solid fa-circle animate-pulse mr-2"></i>
+                    LIVE FROM INAM UL HAQ CRICKET
+                </div>
+                
+                <div onclick="this.style.display='none'" 
+                     class="absolute bottom-6 right-6 bg-black/70 hover:bg-emerald-500 text-white px-5 py-2 rounded-2xl flex items-center cursor-pointer text-sm font-medium">
+                    <i class="fa-solid fa-maximize mr-2"></i>
+                    Expand to full screen
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-xs text-white/50 mt-4">
+            Stream provided directly from <a href="https://inamu88890-prog.github.io/Inams-Site/" target="_blank" class="underline hover:text-white">https://inamu88890-prog.github.io/Inams-Site/</a> 
+            • Ultra-low latency • HD Quality guaranteed
+        </div>
+    </section>
+
+    <!-- OTHER LIVE / UPCOMING MATCHES -->
+    <section id="matches" class="bg-zinc-900 py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-4xl font-semibold mb-8 flex items-center">
+                <span>Other Matches Today</span>
+                <span class="flex-1 h-px bg-white/10 mx-8"></span>
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="match-card bg-zinc-800 rounded-3xl p-6">
+                    <div class="flex justify-between mb-4">
+                        <div class="text-sm font-medium text-emerald-400">T20 International</div>
+                        <div class="text-xs px-3 py-1 bg-amber-400 text-black font-bold rounded-2xl">12:30 PM</div>
+                    </div>
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="text-center">
+                            <div class="text-4xl mb-1">🇮🇳</div>
+                            <div class="font-semibold">India</div>
+                        </div>
+                        <div class="text-center text-white/60 text-xs">VS</div>
+                        <div class="text-center">
+                            <div class="text-4xl mb-1">🇦🇺</div>
+                            <div class="font-semibold">Australia</div>
+                        </div>
+                    </div>
+                    <button onclick="alert('This match is not yet live. Check back soon!')" 
+                            class="w-full py-4 bg-white/10 hover:bg-white/20 rounded-3xl text-sm font-semibold">Watch Highlights</button>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="match-card bg-zinc-800 rounded-3xl p-6 border-2 border-emerald-500">
+                    <div class="flex justify-between mb-4">
+                        <div class="text-sm font-medium text-emerald-400">BPL 2026</div>
+                        <div class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-2xl flex items-center">
+                            <i class="fa-solid fa-circle mr-1 live-dot"></i> LIVE
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="text-center">
+                            <div class="text-4xl mb-1">🇧🇩</div>
+                            <div class="font-semibold">Rangpur Riders</div>
+                            <div class="text-xs text-emerald-400">142/3 (14.2)</div>
+                        </div>
+                        <div class="text-center text-white/60 text-xs">VS</div>
+                        <div class="text-center">
+                            <div class="text-4xl mb-1">🇧🇩</div>
+                            <div class="font-semibold">Comilla Victorians</div>
+                        </div>
+                    </div>
+                    <a href="#live" class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 text-white text-center rounded-3xl text-sm font-semibold block">Tune into Live Stream</a>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="match-card bg-zinc-800 rounded-3xl p-6">
+                    <div class="flex justify-between mb-4">
+                        <div class="text-sm font-medium text-emerald-400">The Hundred</div>
+                        <div class="text-xs px-3 py-1 bg-zinc-500 text-white font-bold rounded-2xl">Finished</div>
+                    </div>
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="text-center">
+                            <div class="text-4xl mb-1">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+                            <div class="font-semibold">Oval Invincibles</div>
+                        </div>
+                        <div class="text-center text-white/60 text-xs">VS</div>
+                        <div class="text-center">
+                            <div class="text-4xl mb-1">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+                            <div class="font-semibold">Manchester Originals</div>
+                        </div>
+                    </div>
+                    <button onclick="alert('Watch full highlights in 4K')" 
+                            class="w-full py-4 bg-white/10 hover:bg-white/20 rounded-3xl text-sm font-semibold">Watch Highlights (4K)</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <h2 class="heading-font text-4xl font-semibold mb-8">Upcoming Fixtures</h2>
+        <div class="space-y-4">
+            <div class="flex flex-col md:flex-row items-center justify-between bg-zinc-900 rounded-3xl px-8 py-6 gap-6">
+                <div class="flex items-center gap-6">
+                    <span class="text-5xl">🇵🇰</span>
+                    <div>
+                        <div class="font-semibold">Karachi Kings vs Islamabad United</div>
+                        <div class="text-white/60 text-sm">22 April 2026 • 7:00 PM PKT • Gaddafi Stadium</div>
+                    </div>
+                </div>
+                <div class="text-emerald-400 font-medium">LIVE on ProCricket • Free with subscription</div>
+                <button onclick="window.location.href='#live'" 
+                        class="bg-emerald-500 text-white px-8 py-3 rounded-3xl">Set Reminder</button>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between bg-zinc-900 rounded-3xl px-8 py-6 gap-6">
+                <div class="flex items-center gap-6">
+                    <span class="text-5xl">🇦🇺</span>
+                    <div>
+                        <div class="font-semibold">Australia vs England • 2nd T20I</div>
+                        <div class="text-white/60 text-sm">23 April 2026 • 9:30 PM PKT • MCG</div>
+                    </div>
+                </div>
+                <div class="text-emerald-400 font-medium">LIVE on ProCricket</div>
+                <button onclick="window.location.href='#live'" 
+                        class="bg-emerald-500 text-white px-8 py-3 rounded-3xl">Set Reminder</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHTS & MORE -->
+    <section id="highlights" class="bg-zinc-900 py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-4xl font-semibold mb-8">Latest Highlights</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="group bg-black rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-48 bg-[url('https://picsum.photos/id/1016/600/400')] bg-cover relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 flex items-end p-4">
+                            <div class="text-xs uppercase tracking-widest">4h ago</div>
+                        </div>
+                        <i class="fa-solid fa-play-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white/90 group-hover:scale-110"></i>
+                    </div>
+                    <div class="p-4 text-sm font-medium">Babar Azam’s 87* seals thrilling win for PZ</div>
+                </div>
+                <div class="group bg-black rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-48 bg-[url('https://picsum.photos/id/1005/600/400')] bg-cover relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 flex items-end p-4">
+                            <div class="text-xs uppercase tracking-widest">Yesterday</div>
+                        </div>
+                        <i class="fa-solid fa-play-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white/90 group-hover:scale-110"></i>
+                    </div>
+                    <div class="p-4 text-sm font-medium">Shaheen Afridi’s 5-wicket haul vs QG</div>
+                </div>
+                <div class="group bg-black rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-48 bg-[url('https://picsum.photos/id/133/600/400')] bg-cover relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 flex items-end p-4">
+                            <div class="text-xs uppercase tracking-widest">2d ago</div>
+                        </div>
+                        <i class="fa-solid fa-play-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white/90 group-hover:scale-110"></i>
+                    </div>
+                    <div class="p-4 text-sm font-medium">Saim Ayub’s record-breaking 142*</div>
+                </div>
+                <div class="group bg-black rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-48 bg-[url('https://picsum.photos/id/201/600/400')] bg-cover relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 flex items-end p-4">
+                            <div class="text-xs uppercase tracking-widest">3d ago</div>
+                        </div>
+                        <i class="fa-solid fa-play-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white/90 group-hover:scale-110"></i>
+                    </div>
+                    <div class="p-4 text-sm font-medium">Naseem Shah’s fiery spell in BPL</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-12 gap-y-12">
+            <div class="md:col-span-4">
+                <div class="flex items-center gap-x-3 text-3xl mb-6">
+                    🏏 <span class="heading-font font-bold">ProCricket LIVE</span>
+                </div>
+                <p class="text-white/60 max-w-xs">Professional live cricket streaming platform powered by the fastest and most reliable cricket streams from Inam Ul Haq.</p>
+                <div class="mt-8 flex gap-x-6 text-2xl">
+                    <i class="fa-brands fa-youtube"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold mb-6">PLATFORM</div>
+                <div class="space-y-3 text-sm text-white/70">
+                    <div>Live Streams</div>
+                    <div>Subscription Plans</div>
+                    <div>4K Ultra HD</div>
+                    <div>Mobile App</div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold mb-6">CRICKET</div>
+                <div class="space-y-3 text-sm text-white/70">
+                    <div>PSL 2026</div>
+                    <div>IPL 2026</div>
+                    <div>International T20s</div>
+                    <div>Big Bash League</div>
+                    <div>The Hundred</div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="font-semibold mb-6">SUPPORT</div>
+                <div class="space-y-3 text-sm text-white/70">
+                    <div>Help Center</div>
+                    <div>Contact Us</div>
+                    <div>Feedback</div>
+                    <div>Stream Status</div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-3xl p-6 text-center">
+                    <i class="fa-solid fa-headset text-4xl mb-4 text-emerald-400"></i>
+                    <div class="font-semibold">24/7 Live Support</div>
+                    <div class="text-xs text-white/60">Chat with our team instantly</div>
+                    <button class="mt-6 text-xs font-medium bg-white text-black px-6 py-3 rounded-3xl">START CHAT</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center text-white/30 text-xs mt-20">
+            © 2026 ProCricket Live • All rights reserved • Streaming powered by 
+            <a href="https://inamu88890-prog.github.io/Inams-Site/" target="_blank" class="underline">Inam Ul Haq Cricket Streams</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        function toggleFullScreen() {
+            const player = document.querySelector('iframe')
+            if (!document.fullscreenElement) {
+                player.requestFullscreen().catch(() => {})
+            } else {
+                document.exitFullscreen()
+            }
+        }
+        
+        // Tailwind script already loaded
+        console.log('%c✅ ProCricket Live website ready! Stream is embedded from https://inamu88890-prog.github.io/Inams-Site/', 'color:#22c55e; font-weight:bold')
+        
+        // Fake live viewer count updater
+        setInterval(() => {
+            const counters = document.querySelectorAll('.text-white\\/60')
+            if (counters.length > 0) {
+                counters.forEach(el => {
+                    if (el.textContent.includes('Watching')) {
+                        const num = parseInt(el.textContent) + Math.floor(Math.random() * 8)
+                        el.textContent = num + 'K Watching right now'
+                    }
+                })
+            }
+        }, 8000)
+    </script>
+</body>
+</html>
+```
